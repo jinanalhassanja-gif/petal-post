@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal Post</title>
+<meta name="claude:search" content="Petal Post is a card studio for writing digital love notes and gift cards with a virtual flower. Pick one of five paper designs, type a message, choose lettering, colour and alignment, and tuck a hand-drawn rose, sunflower, lavender, peony or tulip beside the card. A wine-red desk shows a live 3D folding card that opens on its hinge when tapped or dragged, and sending seals the card in an envelope that opens with an animation and gives a shareable link, like an e-card or greeting card maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ebe4,#1b1113);--ink:light-dark(#3a1d24,#f3e3e0);--mute:light-dark(#80606a,#b99ca0);--panel:light-dark(#fffaf6,#26191c);--line:light-dark(#e7d4cc,#3e2b2f);--wine:light-dark(#9c2742,#d0566f);--wineb:#9c2742;--gold:#c19a4b;--desk:light-dark(#561b2a,#2b1118);
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) var(--noise);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--wine);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@property --a{syntax:'<number>';inherits:true;initial-value:0}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100vh}
+.ctl{padding:40px clamp(18px,4vw,56px) 56px;max-width:640px;justify-self:end;width:100%}
+.ctl header p{color:var(--mute);margin:12px 0 0;max-width:46ch}
+.ctl h1{font-size:clamp(34px,4.4vw,50px);letter-spacing:-.01em}
+.ctl h1 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;color:var(--wine);font-size:1.12em}
+.sec{margin-top:34px}
+.sec h2{font-size:22px;margin-bottom:4px}
+.sec .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;gap:10px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.tile{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s;min-height:44px}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(60,10,20,.35)}
+.tile[aria-pressed=true]{border-color:var(--wine);box-shadow:0 0 0 3px color-mix(in srgb,var(--wine) 18%,transparent)}
+.sw{display:block;aspect-ratio:4/3;border-radius:7px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sw svg{position:absolute;inset:0;width:100%;height:100%}
+.tile b{display:block;font-size:13px;font-weight:600;margin-top:7px;line-height:1.25}
+.tile small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.in{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-size:16px;transition:border-color .2s}
+.in:focus{border-color:var(--wine);outline:none}
+textarea.in{min-height:132px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
+.sample{font-size:13px;color:var(--mute);font-style:italic;margin:6px 0 0}
+.fonts{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.fonts .tile{text-align:center;padding:12px 8px}
+.fonts .aa{display:block;font-size:30px;line-height:1.15;height:38px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--wine)}
+.dot.auto{background:conic-gradient(#3d3020 0 25%,#7b2d40 0 50%,#f4ead2 0 75%,#574592 0);}
+.pick{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--line);background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
+.pick input{position:absolute;inset:-8px;opacity:0;cursor:pointer;width:60px;height:60px}
+.seg{display:inline-flex;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;width:44px;height:38px;border-radius:7px;display:grid;place-items:center}
+.seg button[aria-pressed=true]{background:var(--wineb);color:#fff}
+.seg svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.range{display:flex;align-items:center;gap:10px;flex:1;min-width:180px}
+.range input{flex:1;accent-color:var(--wineb);height:32px}
+.flowers{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.flowers .fi{display:block;height:84px;background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:8px;padding:6px}
+.flowers svg{width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--wineb);border-color:var(--wineb);color:#fff;box-shadow:0 10px 24px -10px rgba(120,20,40,.7)}
+.btn.gold{background:linear-gradient(#e2c27a,#c19a4b);border-color:#b48b3c;color:#2e1a0c;font-size:16px;min-height:52px;padding:0 26px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.ctl{justify-self:stretch;max-width:none;padding-top:28px}.desk{order:-1;position:relative!important;height:auto!important;min-height:0}}
+</style>
+
+<div class="app">
+<main class="ctl">
+  <header>
+    <h1>Petal Post <em>cards</em></h1>
+    <p>Write a note, choose its paper and lettering, then tuck a flower beside it. The card on the right changes as you go.</p>
+  </header>
+
+  <section class="sec">
+    <h2>Paper</h2>
+    <p class="sub">Five designs, each with its own envelope.</p>
+    <div class="grid tiles" id="tpls"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Words</h2>
+    <div class="two">
+      <div><label class="f" for="r">To</label><input class="in" id="r" maxlength="40" autocomplete="off" placeholder="Recipient's name"></div>
+      <div><label class="f" for="s">From</label><input class="in" id="s" maxlength="40" autocomplete="off" placeholder="Your name"></div>
+    </div>
+    <label class="f" for="m">Your message</label>
+    <textarea class="in" id="m" maxlength="420" placeholder="Write something only you could say…"></textarea>
+    <div class="cnt" id="cnt">0 / 420</div>
+    <label class="f" for="o">Closing line</label>
+    <input class="in" id="o" maxlength="30" autocomplete="off" placeholder="With love,">
+    <p class="sample">The names and message are sample words. Make them yours.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Lettering</h2>
+    <p class="sub">Calligraphy, serif, sans or handwriting.</p>
+    <div class="grid fonts" id="fonts"></div>
+    <label class="f">Ink colour</label>
+    <div class="row" id="inks"></div>
+    <label class="f">Alignment and size</label>
+    <div class="row">
+      <div class="seg" id="aligns" role="group" aria-label="Text alignment">
+        <button data-a="left" aria-label="Align left"><svg viewBox="0 0 24 24"><path d="M21 6H3M15 12H3M17 18H3"/></svg></button>
+        <button data-a="center" aria-label="Align centre"><svg viewBox="0 0 24 24"><path d="M21 6H3M17 12H7M19 18H5"/></svg></button>
+        <button data-a="right" aria-label="Align right"><svg viewBox="0 0 24 24"><path d="M21 6H3M21 12H9M21 18H7"/></svg></button>
+      </div>
+      <div class="range"><span aria-hidden="true" style="font-size:13px">A</span><input type="range" id="z" min="80" max="125" step="5" aria-label="Text size"><span aria-hidden="true" style="font-size:20px">A</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Choose a flower</h2>
+    <p class="sub">Each bloom carries its own meaning.</p>
+    <div class="grid flowers" id="flws"></div>
+  </section>
+
+  <style>
+  .sealhead{display:flex;gap:16px;align-items:center;justify-content:space-between}
+  #sealPrev{width:92px;flex:none;filter:drop-shadow(0 6px 6px rgba(60,10,20,.35))}
+  .si{display:block;width:62px;margin:2px auto 0;filter:drop-shadow(0 3px 3px rgba(60,10,20,.3))}
+  .seals .tile,.waxes .tile{text-align:center}
+  .waxes{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  .blob{display:block;width:34px;height:34px;margin:4px auto 0;border-radius:52% 48% 50% 46%/48% 52% 46% 54%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.25)}
+  .chk{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:14px;min-height:44px;cursor:pointer}
+  .chk input{width:20px;height:20px;accent-color:var(--wineb)}
+  svg text{font-family:'Playfair Display',Georgia,serif}
+  </style>
+  <section class="sec">
+    <div class="sealhead"><div><h2>Customize wax seal</h2><p class="sub">Pick an emblem and a wax. It seals the envelope.</p></div><div id="sealPrev" aria-hidden="true"></div></div>
+    <div class="grid flowers seals" id="seals"></div>
+    <label class="f">Wax colour</label>
+    <div class="grid waxes" id="waxes"></div>
+    <label class="f" for="si">Custom initials</label>
+    <input class="in" id="si" maxlength="3" autocomplete="off" placeholder="Up to 3 letters, e.g. L&S" style="max-width:260px">
+    <label class="chk"><input type="checkbox" id="st"> Press a small seal onto the inside of the card too</label>
+  </section>
+
+  <div class="sec row">
+    <button class="btn pri" id="send2"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Preview envelope &amp; send</button>
+    <button class="btn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Start over</button>
+  </div>
+</main>
+
+<style>
+.desk{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(70% 60% at 50% 42%,color-mix(in srgb,var(--desk) 70%,#c0566c),var(--desk) 75%) ,var(--desk);background-blend-mode:normal;color:#f6e6e8;display:flex;flex-direction:column;padding:22px clamp(18px,3vw,40px) 26px;overflow:hidden}
+.desk::before{content:'';position:absolute;inset:0;background:var(--noise);opacity:.7;pointer-events:none}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:relative;font-size:14px;color:#e8c9ce}
+.dtop b{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:17px;color:#fff}
+.dmid{flex:1;display:grid;place-items:center;position:relative;padding:28px 0 18px}
+.cap{text-align:center;margin:28px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#f6dfe3}
+.cap span{color:var(--gold);font-style:normal;font-family:'DM Sans',sans-serif;font-size:13px;display:block;margin-top:2px;letter-spacing:.02em}
+.dbot{position:relative;display:flex;justify-content:center}
+.holder{position:relative;width:min(330px,62vw);transition:transform .4s}
+@media(max-width:900px){.holder{width:min(290px,62vw)}.dmid{padding:22px 0 8px}}
+.spread{position:relative;--a:0;transform:scale(calc(1 - (1 - var(--s,1)) * var(--a) / 180)) translateX(calc(var(--a) / 180 * 50%));transition:--a 1s cubic-bezier(.45,0,.2,1);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:5px}
+.spread.drag{transition:none;cursor:grabbing}
+.cwrap{container-type:inline-size;perspective:1800px}
+.card3d{position:relative;aspect-ratio:5/7;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:5px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 1px rgba(0,0,0,.1),0 22px 44px -14px rgba(25,3,8,.65),0 5px 14px rgba(25,3,8,.25);transition:background .5s}
+.face::after{content:'';position:absolute;inset:0;background:var(--noise);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.face.t-night::after{mix-blend-mode:screen;opacity:.35}
+.face::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none}
+.card::before{background:linear-gradient(90deg,rgba(40,10,15,.22),transparent 14%);opacity:calc(var(--a) / 180)}
+.cover{position:absolute;inset:0;z-index:2;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(calc(var(--a) * -1deg))}
+.front{box-shadow:inset 3px 0 0 rgba(0,0,0,.07),0 1px 1px rgba(0,0,0,.1),0 22px 44px -14px rgba(25,3,8,.65),0 5px 14px rgba(25,3,8,.25)}
+.front::before{background:linear-gradient(90deg,rgba(20,0,8,.35),rgba(20,0,8,.1));opacity:calc(var(--a) / 180 * .9)}
+.inl{transform:rotateY(180deg)}
+.inl::before{background:linear-gradient(270deg,rgba(40,10,15,.28),transparent 30%);opacity:calc(1 - var(--a) / 180 * .7)}
+.cv,.lp{position:absolute;inset:16% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);font-family:var(--ff);overflow:hidden}
+.cv small{font-size:calc(4cqw*var(--k));opacity:.8;line-height:1.2}
+.cv span{font-size:calc(9.5cqw*var(--k));line-height:1.1;margin-top:2cqw;overflow-wrap:anywhere}
+.cv i{display:block;width:22%;height:1px;background:currentColor;opacity:.5;margin-top:5cqw}
+.lf{width:40%}.lf svg{display:block;width:100%;height:auto}
+.lp p{margin:0}
+.ln{font-size:calc(5.4cqw*var(--k));margin-top:4cqw!important;line-height:1.2}
+.lm{font-size:calc(3.8cqw*var(--k));opacity:.75;font-style:italic;margin-top:1.5cqw!important}
+.foldhint{text-align:center;font-size:13px;color:#e3bfc6;margin:6px 0 0}
+.deco,.deco svg{position:absolute;inset:0;width:100%;height:100%}
+.txt{position:absolute;inset:15% 13% 13%;display:flex;flex-direction:column;gap:3.6cqw;overflow:hidden;color:var(--ink);font-family:var(--ff);transition:color .3s}
+.txt p{margin:0;overflow-wrap:anywhere}
+.to{margin-top:auto!important;font-size:calc(6.8cqw*var(--k)*var(--fit,1));line-height:1.15}
+.msg{font-size:calc(4.5cqw*var(--k)*var(--fit,1));line-height:1.48;white-space:pre-line}
+.from{margin-bottom:auto!important;font-size:calc(4.4cqw*var(--k)*var(--fit,1));line-height:1.3;opacity:.92}
+.from b{display:block;font-weight:inherit;font-size:1.45em;opacity:1}
+.t-cream{background:radial-gradient(120% 90% at 50% 0%,#fffdf7,#f6eedb)}
+.t-blush{background:radial-gradient(circle at 12% 10%,rgba(240,140,160,.55),transparent 34%),radial-gradient(circle at 94% 20%,rgba(245,175,200,.45),transparent 30%),radial-gradient(circle at 86% 92%,rgba(250,178,150,.55),transparent 38%),radial-gradient(circle at 6% 86%,rgba(238,160,182,.4),transparent 30%),#fff8f6}
+.t-night{background:radial-gradient(circle at 82% 8%,rgba(170,150,255,.28),transparent 42%),linear-gradient(165deg,#0d1330,#1f1a48 55%,#3b2358)}
+.t-botan{background:radial-gradient(ellipse at center,#f5eedc 52%,#e1d0ab)}
+.t-pastel{background:linear-gradient(150deg,#fde2ee,#e8e1fb 50%,#daf3e8)}
+.flower{position:absolute;width:46%;right:-23%;bottom:-9%;transform:rotate(-13deg);transform-origin:50% 90%;filter:drop-shadow(0 10px 10px rgba(20,0,5,.35));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.flower svg{display:block;width:100%;height:auto}
+.tape{position:absolute;left:24%;top:63%;width:52%;height:10%;background:linear-gradient(rgba(255,248,232,.72),rgba(245,232,210,.6));transform:rotate(24deg);box-shadow:0 1px 2px rgba(0,0,0,.15);clip-path:polygon(3% 0,97% 4%,100% 100%,0 96%)}
+.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:rotate(-30deg) scale(.6);opacity:0}}
+</style>
+
+<aside class="desk" aria-label="Live preview">
+  <div class="dtop"><span>Live preview</span><b id="dname">Blush Watercolor</b></div>
+  <div class="dmid">
+    <div>
+      <div class="holder" id="prev"></div>
+      <p class="cap" id="cap"></p>
+      <p class="foldhint">Tap the card, or drag it sideways, to fold it open</p>
+    </div>
+  </div>
+  <div class="dbot" style="gap:10px;flex-wrap:wrap"><button class="btn" id="fold" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;min-height:52px"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4 3 6v14l9-2M12 4l9 2v14l-9-2"/></svg><span>Open card</span></button><button class="btn gold" id="send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Seal in envelope &amp; send</button></div>
+</aside>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:radial-gradient(80% 70% at 50% 40%,#7a2a3c,#2a0c14);overflow-y:auto;color:#f7e8ea;animation:fade .35s}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.modal::before{content:'';position:fixed;inset:0;background:var(--noise);opacity:.6;pointer-events:none}
+.x{position:fixed;top:14px;right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;display:grid;place-items:center}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mwrap{position:relative;max-width:560px;margin:0 auto;padding:40px 18px 48px;display:flex;flex-direction:column;align-items:center}
+.mhead{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:0;text-align:center;color:#f2d6db}
+.stage2{--w:min(330px,78vw);position:relative;width:100%;height:calc(var(--w)*1.46);margin-top:6px}
+.env{position:absolute;left:50%;bottom:0;width:var(--w);aspect-ratio:3/2;transform:translateX(-50%);perspective:900px;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s;--e1:#f1e6d2;--e2:#e2d1b4}
+.back,.pocket,.flap{position:absolute;left:0;width:100%;border-radius:6px}
+.back{inset:0;background:var(--e2);box-shadow:0 26px 40px -16px rgba(0,0,0,.6)}
+.slot{position:absolute;left:50%;bottom:5%;width:44%;z-index:2;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.slot .flower{opacity:0;transform:rotate(-40deg) scale(.4)}
+.pocket{inset:0;z-index:3;background:var(--e1) var(--noise);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);transition:opacity .6s}
+.pocket::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.07);clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.pocket::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 51%),linear-gradient(to bottom left,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 51%)}
+.addr{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-family:'Great Vibes',cursive;font-size:calc(var(--w)*.085);color:#5b2a33;z-index:4;line-height:1;transition:opacity .4s}
+.flap{top:0;height:60%;z-index:4;background:linear-gradient(var(--e1),color-mix(in srgb,var(--e2) 70%,var(--e1))) ;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.seal{position:absolute;left:50%;top:60%;z-index:5;width:calc(var(--w)*.25);aspect-ratio:1;transform:translate(-50%,-72%);border:0;padding:0;border-radius:50%;background:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.3));transition:transform .5s cubic-bezier(.5,-.4,.6,1),opacity .4s;animation:nudge 2.4s ease-in-out infinite}
+.seal svg{display:block;width:100%;height:100%}
+@keyframes nudge{50%{transform:translate(-50%,-72%) scale(1.06) rotate(-3deg)}}
+.s0 .flap{transform:rotateX(180deg);z-index:1}
+.s0 .seal{animation:none;transform:translate(-50%,-140%) scale(.2) rotate(40deg);opacity:0;pointer-events:none}
+.stamp{position:absolute;left:5%;bottom:3.5%;width:15%;z-index:2;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.stamp svg{display:block;width:100%;height:auto}
+.s1 .slot{transform:translate(-50%,-72%)}
+.s2 .slot{transform:translate(-50%,-14%) scale(2.05);z-index:6}
+.s2 .back,.s2 .pocket,.s2 .flap,.s2 .addr{opacity:0;transition:opacity .7s}
+.s2 .slot .flower{opacity:1;transform:rotate(-13deg);transition:transform .7s .6s cubic-bezier(.3,1.5,.5,1),opacity .4s .6s}
+.hint{margin:22px 0 0;font-size:15px;color:#f2cfd5;transition:opacity .3s}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-40px;width:14px;height:18px;border-radius:70% 0 70% 0;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+.share{width:100%;margin-top:30px;background:var(--panel);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:rise .6s cubic-bezier(.3,1.2,.5,1)}
+.share[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.share h3{font-size:26px}
+.share p{margin:8px 0 0;color:var(--mute)}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0;font-size:15px}
+.sum dt{color:var(--mute)}
+.sum dd{margin:0;font-weight:500}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 14px;font-family:'Lora',serif;font-style:italic;color:var(--ink);margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}
+.linkrow{display:flex;gap:8px;margin-top:6px}
+.linkrow .in{font-size:14px;font-family:ui-monospace,monospace;padding:10px 12px;color:var(--mute)}
+.note{font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#2a1016;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mhead">
+  <button class="x" id="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="petals" id="petals"></div>
+  <div class="mwrap">
+    <p class="mhead" id="mhead"></p>
+    <div class="stage2">
+      <div class="env" id="env">
+        <div class="back"></div>
+        <div class="slot holder" id="slot"></div>
+        <div class="pocket"></div>
+        <div class="addr" id="addr"></div>
+        <div class="flap"></div>
+        <button class="seal" id="seal" aria-label="Open the envelope"></button>
+      </div>
+    </div>
+    <p class="hint" id="hint">Tap the wax seal to open</p>
+    <div class="share" id="share" hidden></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ---------- decorations ---------- */
+const flourish=(x,y,sx,sy,c)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M0 46C0 18 18 0 46 0M10 46C10 24 24 10 46 10"/><path d="M18 30c6-10 16-12 22-6" /><circle cx="54" cy="4" r="2.4" fill="${c}"/><circle cx="4" cy="54" r="2.4" fill="${c}"/></g>`;
+const svgWrap=s=>`<svg viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+function creamDeco(){const g='#b8913a';return svgWrap(`<rect x="22" y="22" width="456" height="656" fill="none" stroke="${g}" stroke-width="2.5"/><rect x="33" y="33" width="434" height="634" fill="none" stroke="${g}" stroke-width="1"/>${flourish(46,46,1,1,g)}${flourish(454,46,-1,1,g)}${flourish(46,654,1,-1,g)}${flourish(454,654,-1,-1,g)}<path d="M250 70c-6-10-22-8-22 4 0 10 22 22 22 22s22-12 22-22c0-12-16-14-22-4z" fill="none" stroke="${g}" stroke-width="1.8"/><path d="M160 84h56M284 84h56" stroke="${g}" stroke-width="1.2"/><circle cx="150" cy="84" r="2.5" fill="${g}"/><circle cx="350" cy="84" r="2.5" fill="${g}"/><path d="M200 628h100" stroke="${g}" stroke-width="1.2"/><path d="M250 620l7 8-7 8-7-8z" fill="${g}"/>`)}
+function blushDeco(){return svgWrap(`<rect x="26" y="26" width="448" height="648" rx="18" fill="none" stroke="#e39aab" stroke-width="1.6" opacity=".7"/><path d="M250 640c-5-9-19-7-19 3 0 9 19 19 19 19s19-10 19-19c0-10-14-12-19-3z" fill="#ec9fb0" opacity=".75"/><path d="M60 70c30-20 60-14 80 4M440 630c-30 20-60 14-80-4" fill="none" stroke="#e7a3b2" stroke-width="2" stroke-linecap="round" opacity=".6"/>`)}
+function nightDeco(){seed=11;let s='';for(let i=0;i<70;i++){const x=rnd()*500,y=rnd()*700,r=.5+rnd()*1.7;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.35+rnd()*.65).toFixed(2)}"/>`}
+const sp=(x,y,k)=>`<path d="M${x} ${y-10*k}Q${x+1.5*k} ${y-1.5*k} ${x+10*k} ${y}Q${x+1.5*k} ${y+1.5*k} ${x} ${y+10*k}Q${x-1.5*k} ${y+1.5*k} ${x-10*k} ${y}Q${x-1.5*k} ${y-1.5*k} ${x} ${y-10*k}Z" fill="#f3d98a"/>`;
+return svgWrap(`${s}<rect x="24" y="24" width="452" height="652" fill="none" stroke="#d8bd78" stroke-width="1.2" opacity=".55"/><path d="M412 58a40 40 0 1 0 38 58a32 32 0 1 1-38-58z" fill="#f3d98a"/>${sp(80,90,1.4)}${sp(110,620,1)}${sp(420,600,1.6)}${sp(60,400,.8)}${sp(445,330,.9)}`)}
+function sprig(x,y,rot,k){let s=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0 0C30 -40 60 -90 70 -150" fill="none" stroke="#6b5a3a" stroke-width="2"/>`;for(let i=1;i<9;i++){const t=i/9,px=70*t**.8*1.0,py=-150*t,sz=16-i*1.1;s+=`<ellipse cx="${(px-10).toFixed(1)}" cy="${py.toFixed(1)}" rx="${sz*.45}" ry="${sz}" transform="rotate(-55 ${(px-10).toFixed(1)} ${py.toFixed(1)})" fill="${i%2?'#6f8048':'#8a9a5e'}"/><ellipse cx="${(px+10).toFixed(1)}" cy="${(py+4).toFixed(1)}" rx="${sz*.45}" ry="${sz}" transform="rotate(50 ${(px+10).toFixed(1)} ${(py+4).toFixed(1)})" fill="${i%2?'#8a9a5e':'#6f8048'}"/>`}return s+`<circle cx="74" cy="-158" r="5" fill="#a34a3a"/><circle cx="64" cy="-164" r="4" fill="#b85a46"/></g>`}
+function botanDeco(){return svgWrap(`<rect x="24" y="24" width="452" height="652" fill="none" stroke="#8a6e4b" stroke-width="1.6"/><rect x="34" y="34" width="432" height="632" fill="none" stroke="#8a6e4b" stroke-width=".8"/>${sprig(46,200,-20,.9)}${sprig(454,500,160,.9)}<text x="250" y="652" text-anchor="middle" font-family="Lora,serif" font-style="italic" font-size="13" fill="#8a6e4b" opacity=".8">Flora · Hortus</text>`)}
+function pastelDeco(){seed=5;const C=['#f7a8c4','#9fd3ef','#b2e3c0','#ffd48f','#c7b3f3'];let s='';for(let i=0;i<46;i++){let x=rnd()*500,y=rnd()*700;if(x>70&&x<430&&y>80&&y<620){if(rnd()<.5)x=rnd()<.5?30+rnd()*40:430+rnd()*40;else y=rnd()<.5?30+rnd()*50:620+rnd()*50}const c=C[i%5],k=rnd();
+s+=k<.4?`<circle cx="${x|0}" cy="${y|0}" r="${(3+rnd()*5)|0}" fill="${c}"/>`:k<.75?`<rect x="${x|0}" y="${y|0}" width="14" height="5" rx="2.5" fill="${c}" transform="rotate(${(rnd()*180)|0} ${x|0} ${y|0})"/>`:`<path d="M${x|0} ${y|0}c-3-5-11-4-11 2 0 5 11 11 11 11s11-6 11-11c0-6-8-7-11-2z" fill="${c}"/>`}
+return svgWrap(`<rect x="18" y="18" width="464" height="664" rx="26" fill="none" stroke="#b9a5ee" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>${s}`)}
+
+const T=[
+ {id:'cream',name:'Cream & Gold',sub:'Minimalist',ink:'#3d3020',e:['#f3e9d6','#e2d2b5'],deco:creamDeco()},
+ {id:'blush',name:'Blush Watercolor',sub:'Romantic',ink:'#7b2d40',e:['#f8e1e1','#ebc6c8'],deco:blushDeco()},
+ {id:'night',name:'Midnight Starlight',sub:'Dreamy',ink:'#f5ebd3',e:['#2a3060','#1a1e44'],deco:nightDeco()},
+ {id:'botan',name:'Vintage Botanical',sub:'Heirloom',ink:'#3b4630',e:['#e9dfc6','#d6c7a5'],deco:botanDeco()},
+ {id:'pastel',name:'Playful Pastel',sub:'Cheerful',ink:'#574592',e:['#ebe4fa','#d6ccf2'],deco:pastelDeco()}];
+const F=[
+ {id:'vibes',name:'Great Vibes',kind:'Calligraphy',fam:"'Great Vibes',cursive",k:1.42},
+ {id:'play',name:'Playfair',kind:'Editorial serif',fam:"'Playfair Display',Georgia,serif",k:1},
+ {id:'lora',name:'Lora',kind:'Book serif',fam:"'Lora',Georgia,serif",k:1},
+ {id:'mont',name:'Montserrat',kind:'Modern sans',fam:"'Montserrat',sans-serif",k:.9},
+ {id:'cav',name:'Caveat',kind:'Handwritten',fam:"'Caveat',cursive",k:1.32}];
+
+/* ---------- flowers ---------- */
+const V='<svg viewBox="0 0 140 220" aria-hidden="true">';
+const leaf=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+function rose(){return V+`<path d="M70 104C64 150 76 182 68 218" fill="none" stroke="#3f6b3a" stroke-width="4" stroke-linecap="round"/>${leaf('M69 162C46 146 30 156 22 172C44 180 60 176 69 162Z','#4f7d45')}<path d="M68 163C52 164 38 168 26 171" stroke="#3a5f33" stroke-width="1.2" fill="none"/>${leaf('M71 136C92 118 110 126 118 142C96 150 80 148 71 136Z','#5a8a4f')}<path d="M54 102C58 112 66 110 70 104C74 110 82 112 86 102C80 106 74 104 70 98C66 104 60 106 54 102Z" fill="#3f6b3a"/>
+<path d="M70 108C40 108 26 86 30 64C34 48 46 44 52 50C50 70 60 92 70 96C80 92 90 70 88 50C94 44 106 48 110 64C114 86 100 108 70 108Z" fill="#8e1426"/><path d="M36 60C34 34 56 22 70 30C84 22 106 34 104 60C98 50 86 48 78 52C74 46 66 46 62 52C54 48 42 50 36 60Z" fill="#b51e33"/><path d="M46 62C46 44 60 38 70 42C82 38 96 46 94 64C92 82 82 92 70 92C58 92 48 82 46 62Z" fill="#c8283f"/><path d="M56 60C56 50 64 46 72 48C80 50 84 58 82 66C80 74 72 78 66 76C60 74 58 68 62 64C66 60 72 62 72 66" fill="none" stroke="#7d0f20" stroke-width="2.4" stroke-linecap="round"/><path d="M40 70C44 92 58 102 70 102C82 102 96 92 100 70C96 84 84 94 70 94C56 94 44 84 40 70Z" fill="#a0182d"/><path d="M50 54C54 46 62 42 68 43" stroke="#ef7086" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>`}
+function sun(){let p='';for(let i=0;i<22;i++)p+=`<ellipse cx="70" cy="42" rx="7.5" ry="21" fill="#e0920e" transform="rotate(${(i*360/22+8).toFixed(1)} 70 64)"/>`;for(let i=0;i<22;i++)p+=`<ellipse cx="70" cy="44" rx="6.5" ry="19" fill="#f7c22c" transform="rotate(${(i*360/22).toFixed(1)} 70 64)"/>`;let d='';for(let i=1;i<80;i++){const a=i*2.39996,r=1.95*Math.sqrt(i);d+=`<circle cx="${(70+r*Math.cos(a)).toFixed(1)}" cy="${(64+r*Math.sin(a)).toFixed(1)}" r=".95" fill="#a8702c"/>`}
+return V+`<path d="M70 84C68 130 74 180 70 218" fill="none" stroke="#4d7a38" stroke-width="5.5" stroke-linecap="round"/>${leaf('M70 168C40 142 18 150 12 170C30 186 56 184 70 168Z','#5b8c42')}${leaf('M71 140C98 118 122 126 128 146C108 160 86 156 71 140Z','#4b7a35')}<path d="M70 168C50 164 32 166 16 170M71 140C90 140 108 142 124 146" stroke="#3d6a2c" stroke-width="1.2" fill="none"/>${p}<circle cx="70" cy="64" r="21" fill="#6b3a17"/><circle cx="70" cy="64" r="16" fill="#4a2610"/>${d}</svg>`}
+function lav(){const st=[[52,34],[72,22],[94,38]],cs=['#7a58b5','#9677cf','#b49ce2'];let s='';st.forEach(([tx,ty],k)=>{s+=`<path d="M70 218Q${(70+tx)/2} 130 ${tx} ${ty+40}" fill="none" stroke="#5f7d48" stroke-width="2.6" stroke-linecap="round"/>`;const bx=(70+tx)/2,ex=tx;for(let j=0;j<15;j++){const t=j/14,y=ty+t*72,x=tx+(bx-tx)*t*.35,o=(j%2?1:-1)*(3.2-t*1.2);s+=`<ellipse cx="${(x+o).toFixed(1)}" cy="${y.toFixed(1)}" rx="${(3.6-t).toFixed(1)}" ry="${(5.6-t*1.4).toFixed(1)}" fill="${cs[(j+k)%3]}" transform="rotate(${o>0?22:-22} ${(x+o).toFixed(1)} ${y.toFixed(1)})"/>`}});return V+`${leaf('M68 210C52 184 46 160 50 140C58 162 64 186 70 208Z','#7d9a62')}${leaf('M72 210C88 186 96 166 94 146C86 166 78 188 70 208Z','#6b8a52')}${s}<path d="M58 196C66 200 76 200 84 196L80 206C74 208 66 208 60 206Z" fill="#c9a6d8"/></svg>`}
+function peony(){const L=[[9,1.05,'#f9cad4',0],[8,.88,'#f5afc1',20],[7,.68,'#ef93ab',8],[6,.48,'#e3789a',30],[5,.3,'#d45f86',12]];let s='';L.forEach(([n,k,c,o])=>{for(let i=0;i<n;i++)s+=`<path d="M0 0C-17 -8 -19 -36 0 -45C19 -36 17 -8 0 0Z" transform="translate(70 66) rotate(${(i*360/n+o).toFixed(1)}) scale(${k})" fill="${c}" stroke="#c9557a" stroke-width=".5" stroke-opacity=".5"/>`});return V+`<path d="M70 106C66 150 74 184 70 218" fill="none" stroke="#3e6b3b" stroke-width="4" stroke-linecap="round"/>${leaf('M69 160C54 150 38 154 30 140C36 156 24 164 18 176C38 182 56 176 69 160Z','#3e6b3b')}${leaf('M71 134C86 124 100 128 108 116C104 132 116 140 122 150C102 156 84 150 71 134Z','#4f7f48')}${s}<circle cx="66" cy="63" r="2.2" fill="#ffd36b"/><circle cx="73" cy="67" r="1.8" fill="#ffd36b"/><circle cx="70" cy="60" r="1.5" fill="#ffd36b"/></svg>`}
+function tulip(){return V+`<path d="M70 100C70 140 68 180 70 218" fill="none" stroke="#4f8a43" stroke-width="4" stroke-linecap="round"/>${leaf('M70 200C40 180 34 130 46 96C52 140 62 170 72 196Z','#5f9a4f')}${leaf('M70 205C100 185 108 140 98 110C92 150 80 175 68 200Z','#4c8540')}<path d="M48 60C48 30 60 16 70 12C80 16 92 30 92 60C86 80 54 80 48 60Z" fill="#c9344e"/><path d="M70 100C48 98 40 80 42 58C44 40 52 30 58 26C62 50 66 76 70 100Z" fill="#e04d63"/><path d="M70 100C92 98 100 80 98 58C96 40 88 30 82 26C78 50 74 76 70 100Z" fill="#e04d63"/><path d="M70 102C56 98 52 76 56 52C58 38 64 30 70 24C76 30 82 38 84 52C88 76 84 98 70 102Z" fill="#f06a7c"/><path d="M66 40C63 56 63 76 66 92" stroke="#ffb7c0" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/></svg>`}
+const FL=[
+ {id:'rose',name:'Red Rose',mean:'Deep love & passion',svg:rose(),pc:['#b51e33','#8e1426','#d9405a']},
+ {id:'sun',name:'Sunflower',mean:'Joy, warmth & loyalty',svg:sun(),pc:['#f7c22c','#e0920e','#ffd65c']},
+ {id:'lav',name:'Lavender',mean:'Devotion & calm',svg:lav(),pc:['#9677cf','#b49ce2','#7a58b5']},
+ {id:'peony',name:'Peony',mean:'Romance & a happy life',svg:peony(),pc:['#f5afc1','#ef93ab','#f9cad4']},
+ {id:'tulip',name:'Tulip',mean:'Perfect, tender affection',svg:tulip(),pc:['#f06a7c','#e04d63','#ffb7c0']}];
+const byId=a=>Object.fromEntries(a.map(x=>[x.id,x]));const TM=byId(T),FM=byId(F),FLM=byId(FL);
+/* ---------- wax seals ---------- */
+const SC=[{id:'crimson',name:'Crimson Red',c:['#a3182f','#dc4c63','#5a0816']},{id:'gold',name:'Antique Gold',c:['#b4872c','#eccb78','#644410']},{id:'rose',name:'Dusty Rose',c:['#c27886','#efb7c1','#7a3d49']},{id:'emerald',name:'Emerald Green',c:['#1f6b4a','#55ab83','#0a3826']},{id:'navy',name:'Midnight Navy',c:['#24356b','#5a70b0','#0c1636']},{id:'pearl',name:'Pearl White',c:['#dcd4c4','#fdfaf3','#968b7a']}];
+const starPts=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;return `${(cx+k*Math.cos(a)).toFixed(1)},${(cy+k*Math.sin(a)).toFixed(1)}`}).join(' ');
+const olive=()=>{let s='<path d="M35 66Q47 54 65 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';[[.18,1],[.3,-1],[.42,1],[.54,-1],[.66,1],[.78,-1],[.92,1]].forEach(([t,d])=>{const x=35+30*t,y=66-32*t-6*t*(1-t),ang=d>0?-80:10;s+=`<ellipse cx="${(x+d*4).toFixed(1)}" cy="${(y+d*2.5).toFixed(1)}" rx="2.8" ry="6.4" transform="rotate(${ang} ${(x+d*4).toFixed(1)} ${(y+d*2.5).toFixed(1)})" fill="currentColor"/>`});return s+'<circle cx="44" cy="48" r="2.6" fill="currentColor"/><circle cx="58" cy="60" r="2.4" fill="currentColor"/>'};
+const SE=[
+ {id:'heart',name:'Classic Heart',g:()=>'<path d="M50 67C30 53 31 36 41.5 36C46.5 36 50 40 50 43.5C50 40 53.5 36 58.5 36C69 36 70 53 50 67Z" fill="currentColor"/>'},
+ {id:'olive',name:'Olive Branch',g:olive},
+ {id:'celestial',name:'Star & Moon',g:()=>`<path d="M47 32A19 19 0 1 0 60 65A15.5 15.5 0 1 1 47 32Z" fill="currentColor"/><polygon points="${starPts(61,41,7.5,3)}" fill="currentColor"/><circle cx="66" cy="56" r="1.6" fill="currentColor"/>`},
+ {id:'butterfly',name:'Butterfly',g:()=>'<g fill="currentColor"><ellipse cx="40" cy="44" rx="9.5" ry="12" transform="rotate(-28 40 44)"/><ellipse cx="60" cy="44" rx="9.5" ry="12" transform="rotate(28 60 44)"/><ellipse cx="42" cy="60" rx="6.5" ry="8.5" transform="rotate(28 42 60)"/><ellipse cx="58" cy="60" rx="6.5" ry="8.5" transform="rotate(-28 58 60)"/><ellipse cx="50" cy="52" rx="2.4" ry="13"/></g><path d="M49 39Q45 31 41 30M51 39Q55 31 59 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
+ {id:'crown',name:'Royal Crown',g:()=>'<g fill="currentColor"><path d="M33 61L31 39L41.5 49L50 33L58.5 49L69 39L67 61Z"/><rect x="33" y="63" width="34" height="5" rx="1.5"/><circle cx="31" cy="37" r="2.8"/><circle cx="50" cy="31" r="3"/><circle cx="69" cy="37" r="2.8"/></g>'},
+ {id:'init',name:'Custom Initials',g:s=>{const t=sealText(s);const fs=t.length>2?17:t.length>1?23:30;return `<text x="50" y="${(50+fs*.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" font-weight="700" fill="currentColor">${esc(t)}</text>`}}];
+const SCM=byIdS(SC),SEM=byIdS(SE);
+function byIdS(a){return Object.fromEntries(a.map(x=>[x.id,x]))}
+function sealText(s){const v=(s.si||'').trim();if(v)return v.slice(0,3);const w=(s.s||'').trim().split(/\s+/).filter(Boolean);return w.length?w.slice(0,2).map(x=>x[0].toUpperCase()).join(''):'♥'}
+let sid=0;
+function sealSVG(s,em,col){const E=SEM[em||s.se],[b,l,d]=SCM[col||s.sc].c,u='w'+(++sid);
+ seed=17+SE.indexOf(E)*31;const N=30,P=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2;let r=44.5+(rnd()-.5)*3.6;if(i===4||i===5)r+=3.2;if(i===19)r+=4;if(i===12)r-=1.5;P.push([50+r*Math.cos(a),50+r*Math.sin(a)])}
+ const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],f=v=>v.map(n=>n.toFixed(1)).join(' ');let path='M'+f(mid(P[N-1],P[0]));for(let i=0;i<N;i++)path+='Q'+f(P[i])+' '+f(mid(P[i],P[(i+1)%N]));path+='Z';
+ const g=E.g(s);
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${u}a" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient><radialGradient id="${u}b" cx=".62" cy=".68" r=".7"><stop offset="0" stop-color="${l}" stop-opacity=".9"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient><radialGradient id="${u}c" cx=".34" cy=".26" r=".3"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<path d="${path}" fill="url(#${u}a)"/><path d="${path}" fill="none" stroke="${d}" stroke-opacity=".45" stroke-width="1.2"/>
+<circle cx="49.4" cy="49.4" r="33.5" fill="none" stroke="${d}" stroke-opacity=".7" stroke-width="2.4"/><circle cx="50.6" cy="50.6" r="33.5" fill="none" stroke="${l}" stroke-opacity=".75" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${u}b)"/>
+<g color="${d}" opacity=".75" transform="translate(.9 .9)">${g}<circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="0 4.55" stroke-linecap="round"/></g>
+<g color="${l}" opacity=".85" transform="translate(-.7 -.7)">${g}<circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="0 4.55" stroke-linecap="round"/></g>
+<g color="${b}">${g}<circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="0 4.55" stroke-linecap="round"/></g>
+<ellipse cx="36" cy="27" rx="17" ry="10" transform="rotate(-30 36 27)" fill="url(#${u}c)"/></svg>`}
+
+const INKS=['#3a1d24','#9c2742','#a8812f','#2f4a6b','#4c6a3a','#5b3f8f','#fbf3e4'];
+
+/* ---------- state ---------- */
+const DEF={t:'blush',r:'Lina',m:"Every ordinary day turns golden when you're in it.\nThank you for the laughter, the long walks home, and for being my favourite person.\nHere's to every chapter still unwritten.",s:'Sami',o:'With all my love,',f:'vibes',c:'',a:'center',z:100,fl:'rose',se:'heart',sc:'crimson',si:'',st:true};
+function clean(x){x=x&&typeof x==='object'?x:{};const st=(v,n,d)=>typeof v==='string'?v.slice(0,n):d;return{t:TM[x.t]?x.t:DEF.t,r:st(x.r,40,''),m:st(x.m,420,''),s:st(x.s,40,''),o:st(x.o,30,'With love,'),f:FM[x.f]?x.f:DEF.f,c:/^#[0-9a-f]{6}$/i.test(x.c)?x.c:'',a:['left','center','right'].includes(x.a)?x.a:'center',z:Math.min(125,Math.max(80,+x.z||100)),fl:FLM[x.fl]?x.fl:DEF.fl,se:SEM[x.se]?x.se:DEF.se,sc:SCM[x.sc]?x.sc:DEF.sc,si:st(x.si,3,''),st:x.st!==false&&x.st!==0}}
+let S;try{S=clean(JSON.parse(localStorage.getItem('petalpost-draft'))||DEF)}catch(e){S=clean(DEF)}
+const save=()=>{try{localStorage.setItem('petalpost-draft',JSON.stringify(S))}catch(e){}};
+
+/* ---------- card ---------- */
+function cardHTML(s){const t=TM[s.t],f=FM[s.f],fl=FLM[s.fl];return `<div class="cwrap"><div class="card3d" style="--ink:${s.c||t.ink};--ff:${f.fam};--k:${(f.k*s.z/100).toFixed(3)}">
+<div class="face card t-${t.id}" style="text-align:${s.a}">${s.st?`<div class="stamp">${sealSVG(s)}</div>`:''}<div class="txt"><p class="to">Dear ${esc(s.r.trim()||'you')},</p><p class="msg">${esc(s.m.trim()||'…')}</p><p class="from">${esc(s.o.trim())}<b>${esc(s.s.trim()||'Me')}</b></p></div></div>
+<div class="cover"><div class="face front t-${t.id}"><div class="deco">${t.deco}</div><div class="cv"><small>A little something for</small><span>${esc(s.r.trim()||'you')}</span><i></i></div></div>
+<div class="face inl t-${t.id}"><div class="lp"><div class="lf">${fl.svg}</div><p class="ln">${esc(fl.name)}</p><p class="lm">${esc(fl.mean)}</p></div></div></div></div></div>`}
+const holderHTML=(s,a=0)=>`<div class="spread" style="--a:${a}" tabindex="0" role="button" aria-label="${a>90?'Close':'Open'} the card">${cardHTML(s)}<div class="flower">${FLM[s.fl].svg}<i class="tape"></i></div></div>`;
+function setFold(box,a){const sp=box.querySelector('.spread');if(!sp)return;void sp.offsetWidth;sp.style.setProperty('--a',a);sp.setAttribute('aria-label',(a>90?'Close':'Open')+' the card')}
+function bindFold(box,onSet){
+ box.addEventListener('pointerdown',e=>{const sp=e.target.closest('.spread');if(!sp||e.button>0)return;const w=sp.querySelector('.cwrap').getBoundingClientRect().width||1,a0=+sp.style.getPropertyValue('--a')||0,x0=e.clientX;let a=a0,moved=false;
+  const mv=ev=>{const dx=ev.clientX-x0;if(!moved&&Math.abs(dx)<6)return;if(!moved){moved=true;sp.classList.add('drag')}a=Math.max(0,Math.min(180,a0-dx/w*180));sp.style.setProperty('--a',a.toFixed(1))};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);sp.classList.remove('drag');onSet(moved?(a>90?180:0):(a0>90?0:180))};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ box.addEventListener('keydown',e=>{const sp=e.target.closest('.spread');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onSet((+sp.style.getPropertyValue('--a')||0)>90?0:180)}})}
+function scaleFit(){const p=$('prev'),dm=p.closest('.dmid');p.style.setProperty('--s',Math.min(1,(dm.clientWidth-16)/(p.offsetWidth*2.3)).toFixed(3));const sl=$('slot');if(sl.offsetWidth)sl.style.setProperty('--s',Math.min(1,(Math.min(innerWidth,960)-24)/(sl.offsetWidth*2.05*2.3)).toFixed(3))}
+function fit(root){root.querySelectorAll('.card').forEach(c=>{const m=c.querySelector('.txt');let f=1;c.style.setProperty('--fit',1);while(m.scrollHeight>m.clientHeight+1&&f>.5){f-=.04;c.style.setProperty('--fit',f.toFixed(2))}})}
+
+/* ---------- controls ---------- */
+$('tpls').innerHTML=T.map(t=>`<button class="tile" data-k="t" data-v="${t.id}"><span class="sw t-${t.id}">${t.deco}</span><b>${t.name}</b><small>${t.sub}</small></button>`).join('');
+$('fonts').innerHTML=F.map(f=>`<button class="tile" data-k="f" data-v="${f.id}"><span class="aa" style="font-family:${f.fam};font-size:${30*f.k}px">Aa</span><b>${f.name}</b><small>${f.kind}</small></button>`).join('');
+$('flws').innerHTML=FL.map(f=>`<button class="tile" data-k="fl" data-v="${f.id}"><span class="fi">${f.svg}</span><b>${f.name}</b><small>${f.mean}</small></button>`).join('');
+$('inks').innerHTML=`<button class="dot auto" data-k="c" data-v="" aria-label="Design's own ink" title="Design's own ink"></button>`+INKS.map(c=>`<button class="dot" data-k="c" data-v="${c}" style="background:${c}" aria-label="Ink ${c}"></button>`).join('')+`<label class="pick" title="Custom colour"><input type="color" id="cc" aria-label="Custom ink colour"></label>`;
+
+$('waxes').innerHTML=SC.map(w=>`<button class="tile" data-k="sc" data-v="${w.id}"><span class="blob" style="background:radial-gradient(circle at 35% 30%,${w.c[1]},${w.c[0]} 55%,${w.c[2]})"></span><b>${w.name}</b></button>`).join('');
+let sealKey='';
+function sealTiles(){const k=S.sc+'|'+sealText(S);if(k===sealKey)return;sealKey=k;$('seals').innerHTML=SE.map(e=>`<button class="tile" data-k="se" data-v="${e.id}"><span class="si">${sealSVG(S,e.id)}</span><b>${e.name}</b></button>`).join('')}
+$('si').addEventListener('input',e=>{S.si=e.target.value;if(S.si.trim())S.se='init';render()});
+$('st').addEventListener('change',e=>{S.st=e.target.checked;render();if(S.st&&foldP<90)foldPrev(180)});
+function syncInputs(){$('r').value=S.r;$('m').value=S.m;$('s').value=S.s;$('o').value=S.o;$('z').value=S.z;$('cc').value=S.c||TM[S.t].ink;$('si').value=S.si;$('st').checked=S.st}
+function syncTiles(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.k]===b.dataset.v)));document.querySelectorAll('#aligns button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===S.a)))}
+let lastFl=null;
+let foldP=0;
+function foldPrev(a){foldP=a;setFold($('prev'),a);$('fold').querySelector('span').textContent=a>90?'Close card':'Open card'}
+bindFold($('prev'),foldPrev);
+$('fold').addEventListener('click',()=>foldPrev(foldP>90?0:180));
+function render(){sealTiles();$('sealPrev').innerHTML=sealSVG(S);const p=$('prev');p.innerHTML=holderHTML(S,foldP);if(lastFl&&lastFl!==S.fl)p.querySelector('.flower').classList.add('pop');lastFl=S.fl;fit(p);
+ const fl=FLM[S.fl];$('cap').innerHTML=`${esc(fl.name)}<span>${esc(fl.mean)}</span>`;$('dname').textContent=TM[S.t].name;$('cnt').textContent=`${S.m.length} / 420`;syncTiles();save()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.closest('#modal'))return;S[b.dataset.k]=b.dataset.v;if(b.dataset.k==='t'&&!S.c)$('cc').value=TM[S.t].ink;render()});
+$('aligns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.a=b.dataset.a;render()}});
+['r','m','s','o'].forEach(k=>{const want=k==='r'?0:180;$(k).addEventListener('input',e=>{S[k]=e.target.value;render();if(foldP!==want)foldPrev(want)});$(k).addEventListener('focus',()=>{if(foldP!==want)foldPrev(want)})});
+$('z').addEventListener('input',e=>{S.z=+e.target.value;render()});
+$('cc').addEventListener('input',e=>{S.c=e.target.value;render()});
+$('reset').addEventListener('click',()=>{S=clean(DEF);syncInputs();render();toast('Back to the sample card')});
+
+/* ---------- toast & copy ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+async function copy(text,input){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){if(input){input.focus();input.select()}toast('Press Ctrl+C (⌘C) to copy')}}
+
+/* ---------- link encoding ---------- */
+const enc=s=>'card-'+[...new TextEncoder().encode(JSON.stringify([s.t,s.r,s.m,s.s,s.o,s.f,s.c,s.a,s.z,s.fl,s.se,s.sc,s.si,s.st?1:0]))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function dec(h){const m=/^card-((?:[0-9a-f]{2})+)$/.exec(h);if(!m)return null;try{const a=JSON.parse(new TextDecoder().decode(new Uint8Array(m[1].match(/../g).map(x=>parseInt(x,16)))));return clean({t:a[0],r:a[1],m:a[2],s:a[3],o:a[4],f:a[5],c:a[6],a:a[7],z:a[8],fl:a[9],se:a[10],sc:a[11],si:a[12],st:a[13]})}catch(e){return null}}
+
+/* ---------- envelope ---------- */
+let cur=null,mode='sender',timers=[];
+function setEnv(s){const t=TM[s.t],env=$('env');env.style.setProperty('--e1',t.e[0]);env.style.setProperty('--e2',t.e[1]);$('addr').textContent='For '+(s.r.trim()||'you');$('addr').style.color=s.t==='night'?'#f3d98a':'#5b2a33';$('seal').innerHTML=sealSVG(s);$('seal').setAttribute('aria-label','Break the '+SEM[s.se].name.toLowerCase()+' seal to open');$('slot').innerHTML=holderHTML(s,0)}
+bindFold($('slot'),a=>{if($('env').classList.contains('s2'))setFold($('slot'),a)});
+function stage(){timers.forEach(clearTimeout);timers=[];const env=$('env');env.className='env';$('share').hidden=true;$('hint').style.opacity=1;$('hint').textContent='Tap the wax seal to open';$('petals').innerHTML='';$('slot').style.zIndex=''}
+function openModal(s,m){cur=s;mode=m;stage();setEnv(s);$('mhead').textContent=m==='sender'?`Here's what ${s.r.trim()||'they'} will see`:`Something arrived for ${s.r.trim()||'you'}`;$('modal').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{scaleFit();fit($('slot'));$('seal').focus()})}
+function closeModal(){$('modal').hidden=true;document.body.style.overflow='';stage();if(/^#card-/.test(location.hash))location.hash='';$('send').focus()}
+function petals(){const p=$('petals'),pc=FLM[cur.fl].pc;let h='';for(let i=0;i<18;i++){const d=(3.5+Math.random()*3).toFixed(2);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${pc[i%3]};animation-duration:${d}s;animation-delay:${(Math.random()*1.4).toFixed(2)}s;--dx:${((Math.random()-.5)*160)|0}px;--r:${(360+Math.random()*540)|0}deg;transform:scale(${(.6+Math.random()*.7).toFixed(2)})"></i>`}p.innerHTML=h}
+function openEnv(){const env=$('env');if(env.classList.contains('s0'))return;$('hint').style.opacity=0;env.classList.add('s0');
+ timers.push(setTimeout(()=>env.classList.add('s1'),650),setTimeout(()=>{env.classList.add('s2');petals()},1500),setTimeout(()=>{fit($('slot'));setFold($('slot'),180)},2700),setTimeout(()=>{const h=$('hint');h.textContent='Tap the card, or drag it, to fold it shut and open again';h.style.opacity=1;showShare()},3700))}
+$('seal').addEventListener('click',openEnv);
+$('mx').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+
+function showShare(){const s=cur,fl=FLM[s.fl],sh=$('share');
+ if(mode==='sender'){const code=enc(s);if(location.hash.slice(1)!==code)location.hash=code;const link=location.href;
+  sh.innerHTML=`<h3>Sealed and ready to send</h3><p>The whole card travels inside its link: paper, words, lettering and flower.</p>
+  <dl class="sum"><dt>To</dt><dd>${esc(s.r.trim()||'—')}</dd><dt>From</dt><dd>${esc(s.s.trim()||'—')}</dd><dt>Paper</dt><dd>${TM[s.t].name}</dd><dt>Lettering</dt><dd>${FM[s.f].name}, ${s.a==='center'?'centred':s.a+' aligned'}</dd><dt>Seal</dt><dd>${SEM[s.se].name} in ${SCM[s.sc].name.toLowerCase()} wax</dd><dt>Flower</dt><dd>${fl.name} · ${fl.mean.toLowerCase()}</dd></dl>
+  <p class="quote">${esc(s.m.trim().slice(0,160))}${s.m.trim().length>160?'…':''}</p>
+  <label class="f" for="lnk" style="margin-top:0">Card link</label>
+  <div class="linkrow"><input class="in" id="lnk" readonly value="${esc(link)}"><button class="btn pri" id="cpl"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+  <p class="note">Send this link to anyone and they'll get the sealed envelope to open, with your card and flower inside.</p>
+  <div class="acts"><button class="btn" id="cpm">Copy message text</button><button class="btn" id="rep"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Replay</button><button class="btn" id="edt"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Keep editing</button></div>`;
+  $('cpl').onclick=()=>copy($('lnk').value,$('lnk'));
+  $('cpm').onclick=()=>copy(`Dear ${s.r.trim()||'you'},\n\n${s.m.trim()}\n\n${s.o.trim()}\n${s.s.trim()}\n\n(${fl.name}: ${fl.mean.toLowerCase()})`);
+  $('edt').onclick=closeModal;
+ }else{
+  sh.innerHTML=`<h3>From ${esc(s.s.trim()||'someone special')}, with a ${esc(fl.name.toLowerCase())}</h3><p>${esc(fl.name)}s mean ${esc(fl.mean.toLowerCase())}.</p>
+  <div class="acts"><button class="btn pri" id="wb"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Write one back</button><button class="btn" id="rep"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Open it again</button><button class="btn" id="own">Make my own card</button></div>`;
+  $('wb').onclick=()=>{S=clean({...cur,r:cur.s,s:cur.r,m:''});syncInputs();render();closeModal();$('m').focus()};
+  $('own').onclick=closeModal;
+ }
+ $('rep').onclick=()=>{stage();setEnv(cur);requestAnimationFrame(()=>{scaleFit();fit($('slot'));$('seal').focus()})};
+ sh.hidden=false}
+
+const send=()=>openModal(clean(S),'sender');
+$('send').addEventListener('click',send);$('send2').addEventListener('click',send);
+function route(){const s=dec(location.hash.slice(1));if(s&&(!cur||enc(cur)!==enc(s)||$('modal').hidden))openModal(s,'recipient')}
+window.addEventListener('hashchange',()=>{if($('modal').hidden||mode==='recipient')route()});
+
+syncInputs();render();scaleFit();route();
+document.fonts&&document.fonts.ready.then(()=>{fit($('prev'));fit($('slot'))});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{scaleFit();fit($('prev'));fit($('slot'))},150)});
+}
+</script>
+</body>
+</html>
