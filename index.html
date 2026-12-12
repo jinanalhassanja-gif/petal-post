@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petal Post</title>
-<meta name="claude:search" content="Petal Post is a card studio for writing digital love notes and gift cards with a virtual flower. Pick one of five paper designs, type a message, choose lettering, colour and alignment, and tuck a hand-drawn rose, sunflower, lavender, peony or tulip beside the card. A wine-red desk shows a live 3D folding card that opens on its hinge when tapped or dragged, and sending seals the card in an envelope that opens with an animation and gives a shareable link, like an e-card or greeting card maker.">
+<meta name="claude:search" content="Petal Post is a flower post office for writing digital love notes and gift cards. Fill in a post-office style form to pick a paper, lettering, flower and custom wax seal, and watch a 3D folding card update on an airmail-blue desk under a big postmark. Sending seals it in an airmail envelope with a flower postage stamp and gives a shareable link, like an e-card or greeting card maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6ebe4,#1b1113);--ink:light-dark(#3a1d24,#f3e3e0);--mute:light-dark(#80606a,#b99ca0);--panel:light-dark(#fffaf6,#26191c);--line:light-dark(#e7d4cc,#3e2b2f);--wine:light-dark(#9c2742,#d0566f);--wineb:#9c2742;--gold:#c19a4b;--desk:light-dark(#561b2a,#2b1118);
+:root{color-scheme:light dark;--bg:light-dark(#F3F5FA,#10142B);--ink:light-dark(#151B3D,#E8EBF7);--mute:light-dark(#555D82,#A3ABCF);--rule:light-dark(#C5CCE2,#323A66);--panel:light-dark(#FFFFFF,#1A2042);--blue:light-dark(#2340A0,#1F3890);--red:#D42A3C;--pink:#F5B8C4;--wine:var(--red);--wineb:var(--red);--gold:#E9C46A;
+--air:repeating-linear-gradient(-45deg,#D42A3C 0 12px,#fff 12px 20px,#2340A0 20px 32px,#fff 32px 40px);
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) var(--noise);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Archivo',system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.05;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2.5px solid var(--wine);outline-offset:2px}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @property --a{syntax:'<number>';inherits:true;initial-value:0}
 </style>
@@ -26,59 +27,73 @@ button{cursor:pointer}
 
 <style>
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100vh}
-.ctl{padding:40px clamp(18px,4vw,56px) 56px;max-width:640px;justify-self:end;width:100%}
-.ctl header p{color:var(--mute);margin:12px 0 0;max-width:46ch}
-.ctl h1{font-size:clamp(34px,4.4vw,50px);letter-spacing:-.01em}
-.ctl h1 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;color:var(--wine);font-size:1.12em}
-.sec{margin-top:34px}
-.sec h2{font-size:22px;margin-bottom:4px}
-.sec .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ctl{padding:44px clamp(18px,4vw,60px) 64px;max-width:660px;justify-self:end;width:100%}
+.ctl h1{font-size:clamp(38px,5vw,56px);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.95}
+.lede{font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.5;color:var(--mute);margin:16px 0 0;max-width:44ch}
+.sec{margin-top:40px}
+.sec>h2,.sechead h2{font-size:19px;font-weight:700;font-stretch:112%;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.sub{font-family:'Newsreader',Georgia,serif;color:var(--mute);font-size:16px;margin:10px 0 16px}
 .grid{display:grid;gap:10px}
 .tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-.tile{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s;min-height:44px}
-.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(60,10,20,.35)}
-.tile[aria-pressed=true]{border-color:var(--wine);box-shadow:0 0 0 3px color-mix(in srgb,var(--wine) 18%,transparent)}
-.sw{display:block;aspect-ratio:4/3;border-radius:7px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.tile{position:relative;background:var(--panel);border:1.5px solid var(--rule);border-radius:3px;padding:8px;text-align:left;min-height:44px;transition:border-color .15s}
+.tile:hover{border-color:var(--mute)}
+.tile[aria-pressed=true]{border-color:var(--ink)}
+.tile[aria-pressed=true]::after{content:'';position:absolute;top:-9px;right:-9px;width:30px;height:30px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='12.5' fill='none' stroke='%23D42A3C' stroke-width='2' stroke-dasharray='5 1.2'/%3E%3Cpath d='M9 15.5l4 4 8-9' fill='none' stroke='%23D42A3C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;transform:rotate(-14deg);animation:stamp .25s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:rotate(-30deg) scale(1.8);opacity:0}}
+.sw{display:block;aspect-ratio:4/3;border-radius:2px;position:relative;overflow:hidden}
 .sw svg{position:absolute;inset:0;width:100%;height:100%}
-.tile b{display:block;font-size:13px;font-weight:600;margin-top:7px;line-height:1.25}
+.tile b{display:block;font-size:14px;font-weight:600;margin-top:7px;line-height:1.25}
 .tile small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-.in{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-size:16px;transition:border-color .2s}
-.in:focus{border-color:var(--wine);outline:none}
-textarea.in{min-height:132px;resize:vertical;line-height:1.5}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
-.sample{font-size:13px;color:var(--mute);font-style:italic;margin:6px 0 0}
+label.f{display:block;font-size:13px;font-weight:600;font-stretch:110%;color:var(--mute);margin:18px 0 2px}
+.in{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;padding:8px 2px;font-size:18px;font-family:'Newsreader',Georgia,serif;transition:border-color .2s}
+.in:focus{border-color:var(--red);outline:none}
+.in::placeholder{color:var(--mute);opacity:.7}
+textarea.in{min-height:160px;resize:vertical;line-height:32px;padding:0 2px;background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local;border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:2px}
+.sample{font-family:'Newsreader',Georgia,serif;font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 0}
 .fonts{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
 .fonts .tile{text-align:center;padding:12px 8px}
 .fonts .aa{display:block;font-size:30px;line-height:1.15;height:38px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1.5px var(--line);padding:0}
-.dot[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--wine)}
-.dot.auto{background:conic-gradient(#3d3020 0 25%,#7b2d40 0 50%,#f4ead2 0 75%,#574592 0);}
-.pick{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--line);background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--rule);padding:0}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--red)}
+.dot.auto{background:conic-gradient(#3d3020 0 25%,#7b2d40 0 50%,#f4ead2 0 75%,#574592 0)}
+.pick{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--rule);background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
 .pick input{position:absolute;inset:-8px;opacity:0;cursor:pointer;width:60px;height:60px}
-.seg{display:inline-flex;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:3px}
-.seg button{border:0;background:none;width:44px;height:38px;border-radius:7px;display:grid;place-items:center}
-.seg button[aria-pressed=true]{background:var(--wineb);color:#fff}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:3px}
+.seg button{border:0;background:none;width:44px;height:40px;display:grid;place-items:center}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .range{display:flex;align-items:center;gap:10px;flex:1;min-width:180px}
-.range input{flex:1;accent-color:var(--wineb);height:32px}
+.range input{flex:1;accent-color:var(--red);height:32px}
 .flowers{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-.flowers .fi{display:block;height:84px;background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:8px;padding:6px}
+.flowers .fi{display:block;height:84px;padding:6px;background:color-mix(in srgb,var(--pink) 22%,transparent);border-radius:2px}
 .flowers svg{width:100%;height:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;transition:transform .15s,background .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.pri{background:var(--wineb);border-color:var(--wineb);color:#fff;box-shadow:0 10px 24px -10px rgba(120,20,40,.7)}
-.btn.gold{background:linear-gradient(#e2c27a,#c19a4b);border-color:#b48b3c;color:#2e1a0c;font-size:16px;min-height:52px;padding:0 26px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.ctl{justify-self:stretch;max-width:none;padding-top:28px}.desk{order:-1;position:relative!important;height:auto!important;min-height:0}}
+.sechead{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink)}
+.sechead h2{border:0}
+#sealPrev{width:84px;flex:none;margin-bottom:8px;filter:drop-shadow(0 5px 5px rgba(20,25,60,.35))}
+.si{display:block;width:62px;margin:2px auto 0;filter:drop-shadow(0 3px 3px rgba(20,25,60,.3))}
+.seals .tile,.waxes .tile{text-align:center}
+.waxes{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.blob{display:block;width:34px;height:34px;margin:4px auto 0;border-radius:52% 48% 50% 46%/48% 52% 46% 54%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.25)}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:14px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+svg text{font-family:'Playfair Display',Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:3px;border:1.5px solid var(--ink);background:transparent;font-weight:600;font-stretch:108%;font-size:15px;transition:transform .12s,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:#b81f31}
+.actions{margin-top:44px;padding-top:20px;border-top:2px solid var(--ink)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.ctl{justify-self:stretch;max-width:none;padding-top:28px}.desk{order:-1;position:relative!important;height:auto!important;min-height:0!important}}
 </style>
 
 <div class="app">
 <main class="ctl">
   <header>
-    <h1>Petal Post <em>cards</em></h1>
-    <p>Write a note, choose its paper and lettering, then tuck a flower beside it. The card on the right changes as you go.</p>
+    <h1>Petal Post</h1>
+    <p class="lede">A small post office for love notes. Fill in the form, choose a flower and a wax seal, and send it off in an airmail envelope.</p>
   </header>
 
   <section class="sec">
@@ -88,12 +103,12 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
   </section>
 
   <section class="sec">
-    <h2>Words</h2>
+    <h2>Addressed to</h2>
     <div class="two">
       <div><label class="f" for="r">To</label><input class="in" id="r" maxlength="40" autocomplete="off" placeholder="Recipient's name"></div>
       <div><label class="f" for="s">From</label><input class="in" id="s" maxlength="40" autocomplete="off" placeholder="Your name"></div>
     </div>
-    <label class="f" for="m">Your message</label>
+    <label class="f" for="m">Message</label>
     <textarea class="in" id="m" maxlength="420" placeholder="Write something only you could say…"></textarea>
     <div class="cnt" id="cnt">0 / 420</div>
     <label class="f" for="o">Closing line</label>
@@ -119,24 +134,14 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
   </section>
 
   <section class="sec">
-    <h2>Choose a flower</h2>
-    <p class="sub">Each bloom carries its own meaning.</p>
+    <h2>Flower</h2>
+    <p class="sub">Tucked beside the card, with what it means.</p>
     <div class="grid flowers" id="flws"></div>
   </section>
 
-  <style>
-  .sealhead{display:flex;gap:16px;align-items:center;justify-content:space-between}
-  #sealPrev{width:92px;flex:none;filter:drop-shadow(0 6px 6px rgba(60,10,20,.35))}
-  .si{display:block;width:62px;margin:2px auto 0;filter:drop-shadow(0 3px 3px rgba(60,10,20,.3))}
-  .seals .tile,.waxes .tile{text-align:center}
-  .waxes{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
-  .blob{display:block;width:34px;height:34px;margin:4px auto 0;border-radius:52% 48% 50% 46%/48% 52% 46% 54%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.25)}
-  .chk{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:14px;min-height:44px;cursor:pointer}
-  .chk input{width:20px;height:20px;accent-color:var(--wineb)}
-  svg text{font-family:'Playfair Display',Georgia,serif}
-  </style>
   <section class="sec">
-    <div class="sealhead"><div><h2>Customize wax seal</h2><p class="sub">Pick an emblem and a wax. It seals the envelope.</p></div><div id="sealPrev" aria-hidden="true"></div></div>
+    <div class="sechead"><h2>Wax seal</h2><div id="sealPrev" aria-hidden="true"></div></div>
+    <p class="sub">An emblem and a wax colour. It closes the envelope.</p>
     <div class="grid flowers seals" id="seals"></div>
     <label class="f">Wax colour</label>
     <div class="grid waxes" id="waxes"></div>
@@ -145,23 +150,55 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
     <label class="chk"><input type="checkbox" id="st"> Press a small seal onto the inside of the card too</label>
   </section>
 
-  <div class="sec row">
-    <button class="btn pri" id="send2"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Preview envelope &amp; send</button>
+  <div class="actions row">
+    <button class="btn pri" id="send2"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Seal and send</button>
     <button class="btn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Start over</button>
   </div>
 </main>
 
 <style>
-.desk{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(70% 60% at 50% 42%,color-mix(in srgb,var(--desk) 70%,#c0566c),var(--desk) 75%) ,var(--desk);background-blend-mode:normal;color:#f6e6e8;display:flex;flex-direction:column;padding:22px clamp(18px,3vw,40px) 26px;overflow:hidden}
-.desk::before{content:'';position:absolute;inset:0;background:var(--noise);opacity:.7;pointer-events:none}
-.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:relative;font-size:14px;color:#e8c9ce}
-.dtop b{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:17px;color:#fff}
-.dmid{flex:1;display:grid;place-items:center;position:relative;padding:28px 0 18px}
-.cap{text-align:center;margin:28px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#f6dfe3}
-.cap span{color:var(--gold);font-style:normal;font-family:'DM Sans',sans-serif;font-size:13px;display:block;margin-top:2px;letter-spacing:.02em}
-.dbot{position:relative;display:flex;justify-content:center}
-.holder{position:relative;width:min(330px,62vw);transition:transform .4s}
-@media(max-width:900px){.holder{width:min(290px,62vw)}.dmid{padding:22px 0 8px}}
+.desk{position:sticky;top:0;height:100vh;min-height:640px;background:var(--blue);color:#fff;display:flex;flex-direction:column;padding:24px clamp(22px,3vw,44px) 28px calc(clamp(22px,3vw,44px) + 14px);overflow:hidden}
+.desk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--air)}
+.desk::after{content:'';position:absolute;inset:0;background:var(--noise);opacity:.5;pointer-events:none;mix-blend-mode:screen}
+#postmark{position:absolute;top:-34px;right:-40px;width:min(330px,52%);opacity:.32;transform:rotate(-12deg);pointer-events:none}
+#postmark text{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;fill:#fff}
+.dtop{position:relative;z-index:1;display:flex;gap:10px;align-items:baseline;font-size:14px;color:#C9D3F5}
+.dtop b{font-weight:700;font-stretch:112%;font-size:17px;color:#fff}
+.dmid{flex:1;display:grid;place-items:center;position:relative;z-index:1;padding:28px 0 18px}
+.holder{position:relative;width:min(320px,60vw)}
+@media(max-width:900px){.holder{width:min(280px,60vw)}.dmid{padding:24px 0 8px}#postmark{width:200px;top:-30px;right:-30px}}
+.cap{text-align:center;margin:30px 0 0;font-family:'Newsreader',Georgia,serif;font-size:19px;color:#fff}
+.cap span{display:block;font-family:'Archivo',sans-serif;font-size:14px;color:var(--pink);margin-top:2px}
+.foldhint{text-align:center;font-size:13px;color:#B9C5F0;margin:8px 0 0}
+.dbot{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.desk .btn{border-color:rgba(255,255,255,.75);color:#fff;min-height:50px}
+.desk .btn.pri{background:var(--red);border-color:var(--red)}
+.desk .btn:hover{background:rgba(255,255,255,.1)}
+.desk .btn.pri:hover{background:#b81f31}
+</style>
+
+<aside class="desk" aria-label="Live preview">
+  <svg id="postmark" viewBox="0 0 300 300" aria-hidden="true">
+    <defs><path id="pmc" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs>
+    <circle cx="150" cy="150" r="138" fill="none" stroke="#fff" stroke-width="5"/>
+    <circle cx="150" cy="150" r="90" fill="none" stroke="#fff" stroke-width="3"/>
+    <text font-size="25" letter-spacing="7"><textPath href="#pmc">PETAL POST ✿ FLOWER MAIL ✿ PETAL POST ✿</textPath></text>
+    <text id="pmdate" x="150" y="160" text-anchor="middle" font-size="30"></text>
+    <path d="M60 150h-60M240 150h60" stroke="#fff" stroke-width="3"/>
+  </svg>
+  <div class="dtop"><span>Preview</span><b id="dname">Blush Watercolor</b></div>
+  <div class="dmid">
+    <div>
+      <div class="holder" id="prev"></div>
+      <p class="cap" id="cap"></p>
+      <p class="foldhint">Tap the card, or drag it sideways, to fold it open</p>
+    </div>
+  </div>
+  <div class="dbot"><button class="btn" id="fold"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4 3 6v14l9-2M12 4l9 2v14l-9-2"/></svg><span>Open card</span></button><button class="btn pri" id="send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Seal and send</button></div>
+</aside>
+</div>
+
+<style>
 .spread{position:relative;--a:0;transform:scale(calc(1 - (1 - var(--s,1)) * var(--a) / 180)) translateX(calc(var(--a) / 180 * 50%));transition:--a 1s cubic-bezier(.45,0,.2,1);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:5px}
 .spread.drag{transition:none;cursor:grabbing}
 .cwrap{container-type:inline-size;perspective:1800px}
@@ -202,22 +239,6 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
 .tape{position:absolute;left:24%;top:63%;width:52%;height:10%;background:linear-gradient(rgba(255,248,232,.72),rgba(245,232,210,.6));transform:rotate(24deg);box-shadow:0 1px 2px rgba(0,0,0,.15);clip-path:polygon(3% 0,97% 4%,100% 100%,0 96%)}
 .pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:rotate(-30deg) scale(.6);opacity:0}}
-</style>
-
-<aside class="desk" aria-label="Live preview">
-  <div class="dtop"><span>Live preview</span><b id="dname">Blush Watercolor</b></div>
-  <div class="dmid">
-    <div>
-      <div class="holder" id="prev"></div>
-      <p class="cap" id="cap"></p>
-      <p class="foldhint">Tap the card, or drag it sideways, to fold it open</p>
-    </div>
-  </div>
-  <div class="dbot" style="gap:10px;flex-wrap:wrap"><button class="btn" id="fold" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;min-height:52px"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4 3 6v14l9-2M12 4l9 2v14l-9-2"/></svg><span>Open card</span></button><button class="btn gold" id="send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Seal in envelope &amp; send</button></div>
-</aside>
-</div>
-
-<style>
 .modal{position:fixed;inset:0;z-index:50;background:radial-gradient(80% 70% at 50% 40%,#7a2a3c,#2a0c14);overflow-y:auto;color:#f7e8ea;animation:fade .35s}
 .modal[hidden]{display:none}
 @keyframes fade{from{opacity:0}}
@@ -267,6 +288,24 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#2a1016;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+.modal{background:radial-gradient(90% 70% at 50% 35%,#2D4CBA,#0E1A52)}
+.modal::before{opacity:.35;mix-blend-mode:screen}
+.mhead{font-family:'Newsreader',Georgia,serif;font-style:normal;font-size:21px;color:#fff}
+.hint{color:#C9D3F5}
+.x{border-radius:3px}
+.pocket{border:8px solid transparent;border-image:repeating-linear-gradient(-45deg,#D42A3C 0 10px,#fff 10px 16px,#2340A0 16px 26px,#fff 26px 32px) 8;border-radius:0}
+.back{border-radius:2px}
+.pstamp{position:absolute;right:8%;top:22%;width:16%;aspect-ratio:4/5;z-index:4;padding:5%;padding:4px;background:radial-gradient(circle,transparent 2.2px,#fff 2.6px) -3px -3px/6px 6px;transform:rotate(5deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));transition:opacity .5s}
+.pstamp i{display:block;height:100%;background:#fff;padding:3px}
+.pstamp svg{display:block;width:100%;height:100%;background:#FCE3E8}
+.s2 .pstamp{opacity:0}
+.share{border-radius:4px;font-family:'Archivo',sans-serif}
+.share h3{font-size:26px;font-weight:800;font-stretch:118%}
+.share p{font-family:'Newsreader',Georgia,serif;font-size:17px}
+.quote{border-left-color:var(--red)}
+.linkrow .in{border:1.5px solid var(--rule);border-radius:3px;background:var(--bg);font-size:14px}
+.toast{border-radius:3px;background:#151B3D}
 </style>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mhead">
@@ -279,6 +318,7 @@ textarea.in{min-height:132px;resize:vertical;line-height:1.5}
         <div class="back"></div>
         <div class="slot holder" id="slot"></div>
         <div class="pocket"></div>
+        <div class="pstamp" id="pstamp" aria-hidden="true"></div>
         <div class="addr" id="addr"></div>
         <div class="flap"></div>
         <button class="seal" id="seal" aria-label="Open the envelope"></button>
@@ -429,7 +469,7 @@ function dec(h){const m=/^card-((?:[0-9a-f]{2})+)$/.exec(h);if(!m)return null;tr
 
 /* ---------- envelope ---------- */
 let cur=null,mode='sender',timers=[];
-function setEnv(s){const t=TM[s.t],env=$('env');env.style.setProperty('--e1',t.e[0]);env.style.setProperty('--e2',t.e[1]);$('addr').textContent='For '+(s.r.trim()||'you');$('addr').style.color=s.t==='night'?'#f3d98a':'#5b2a33';$('seal').innerHTML=sealSVG(s);$('seal').setAttribute('aria-label','Break the '+SEM[s.se].name.toLowerCase()+' seal to open');$('slot').innerHTML=holderHTML(s,0)}
+function setEnv(s){const t=TM[s.t],env=$('env');env.style.setProperty('--e1',t.e[0]);env.style.setProperty('--e2',t.e[1]);$('addr').textContent='For '+(s.r.trim()||'you');$('addr').style.color=s.t==='night'?'#f3d98a':'#5b2a33';$('seal').innerHTML=sealSVG(s);$('seal').setAttribute('aria-label','Break the '+SEM[s.se].name.toLowerCase()+' seal to open');$('slot').innerHTML=holderHTML(s,0);$('pstamp').innerHTML='<i>'+FLM[s.fl].svg+'</i>'}
 bindFold($('slot'),a=>{if($('env').classList.contains('s2'))setFold($('slot'),a)});
 function stage(){timers.forEach(clearTimeout);timers=[];const env=$('env');env.className='env';$('share').hidden=true;$('hint').style.opacity=1;$('hint').textContent='Tap the wax seal to open';$('petals').innerHTML='';$('slot').style.zIndex=''}
 function openModal(s,m){cur=s;mode=m;stage();setEnv(s);$('mhead').textContent=m==='sender'?`Here's what ${s.r.trim()||'they'} will see`:`Something arrived for ${s.r.trim()||'you'}`;$('modal').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{scaleFit();fit($('slot'));$('seal').focus()})}
@@ -467,6 +507,7 @@ $('send').addEventListener('click',send);$('send2').addEventListener('click',sen
 function route(){const s=dec(location.hash.slice(1));if(s&&(!cur||enc(cur)!==enc(s)||$('modal').hidden))openModal(s,'recipient')}
 window.addEventListener('hashchange',()=>{if($('modal').hidden||mode==='recipient')route()});
 
+{const d=new Date();$('pmdate').textContent=d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear()}
 syncInputs();render();scaleFit();route();
 document.fonts&&document.fonts.ready.then(()=>{fit($('prev'));fit($('slot'))});
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{scaleFit();fit($('prev'));fit($('slot'))},150)});
