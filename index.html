@@ -251,7 +251,7 @@ svg text{font-family:'Playfair Display',Georgia,serif}
 .env{position:absolute;left:50%;bottom:0;width:var(--w);aspect-ratio:3/2;transform:translateX(-50%);perspective:900px;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s;--e1:#f1e6d2;--e2:#e2d1b4}
 .back,.pocket,.flap{position:absolute;left:0;width:100%;border-radius:6px}
 .back{inset:0;background:var(--e2);box-shadow:0 26px 40px -16px rgba(0,0,0,.6)}
-.slot{position:absolute;left:50%;bottom:5%;width:44%;z-index:2;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.slot{position:absolute;left:50%;bottom:5%;width:90.2%;z-index:2;transform:translate(-50%,0) scale(.4878);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.45,0,.2,1)}
 .slot .flower{opacity:0;transform:rotate(-40deg) scale(.4)}
 .pocket{inset:0;z-index:3;background:var(--e1) var(--noise);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);transition:opacity .6s}
 .pocket::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.07);clip-path:polygon(0 100%,50% 50%,100% 100%)}
@@ -265,8 +265,10 @@ svg text{font-family:'Playfair Display',Georgia,serif}
 .s0 .seal{animation:none;transform:translate(-50%,-140%) scale(.2) rotate(40deg);opacity:0;pointer-events:none}
 .stamp{position:absolute;left:5%;bottom:3.5%;width:15%;z-index:2;transform:rotate(-9deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .stamp svg{display:block;width:100%;height:auto}
-.s1 .slot{transform:translate(-50%,-72%)}
-.s2 .slot{transform:translate(-50%,-14%) scale(2.05);z-index:6}
+.s1 .slot{transform:translate(-50%,-35.1%) scale(.4878)}
+.s2 .slot{transform:translate(-50%,-6.83%) scale(1);z-index:6}
+.done .slot{transform:translate(-50%,-6.83%);transition:none}
+.face.card{backface-visibility:visible;-webkit-backface-visibility:visible}
 .s2 .back,.s2 .pocket,.s2 .flap,.s2 .addr{opacity:0;transition:opacity .7s}
 .s2 .slot .flower{opacity:1;transform:rotate(-13deg);transition:transform .7s .6s cubic-bezier(.3,1.5,.5,1),opacity .4s .6s}
 .hint{margin:22px 0 0;font-size:15px;color:#f2cfd5;transition:opacity .3s}
@@ -428,7 +430,7 @@ function bindFold(box,onSet){
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);sp.classList.remove('drag');onSet(moved?(a>90?180:0):(a0>90?0:180))};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  box.addEventListener('keydown',e=>{const sp=e.target.closest('.spread');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onSet((+sp.style.getPropertyValue('--a')||0)>90?0:180)}})}
-function scaleFit(){const p=$('prev'),dm=p.closest('.dmid');p.style.setProperty('--s',Math.min(1,(dm.clientWidth-16)/(p.offsetWidth*2.3)).toFixed(3));const sl=$('slot');if(sl.offsetWidth)sl.style.setProperty('--s',Math.min(1,(Math.min(innerWidth,960)-24)/(sl.offsetWidth*2.05*2.3)).toFixed(3))}
+function scaleFit(){const p=$('prev'),dm=p.closest('.dmid');p.style.setProperty('--s',Math.min(1,(dm.clientWidth-16)/(p.offsetWidth*2.3)).toFixed(3));const sl=$('slot');if(sl.offsetWidth)sl.style.setProperty('--s',Math.min(1,(Math.min(innerWidth,960)-24)/(sl.offsetWidth*2.3)).toFixed(3))}
 function fit(root){root.querySelectorAll('.card').forEach(c=>{const m=c.querySelector('.txt');let f=1;c.style.setProperty('--fit',1);while(m.scrollHeight>m.clientHeight+1&&f>.5){f-=.04;c.style.setProperty('--fit',f.toFixed(2))}})}
 
 /* ---------- controls ---------- */
@@ -476,7 +478,7 @@ function openModal(s,m){cur=s;mode=m;stage();setEnv(s);$('mhead').textContent=m=
 function closeModal(){$('modal').hidden=true;document.body.style.overflow='';stage();if(/^#card-/.test(location.hash))location.hash='';$('send').focus()}
 function petals(){const p=$('petals'),pc=FLM[cur.fl].pc;let h='';for(let i=0;i<18;i++){const d=(3.5+Math.random()*3).toFixed(2);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${pc[i%3]};animation-duration:${d}s;animation-delay:${(Math.random()*1.4).toFixed(2)}s;--dx:${((Math.random()-.5)*160)|0}px;--r:${(360+Math.random()*540)|0}deg;transform:scale(${(.6+Math.random()*.7).toFixed(2)})"></i>`}p.innerHTML=h}
 function openEnv(){const env=$('env');if(env.classList.contains('s0'))return;$('hint').style.opacity=0;env.classList.add('s0');
- timers.push(setTimeout(()=>env.classList.add('s1'),650),setTimeout(()=>{env.classList.add('s2');petals()},1500),setTimeout(()=>{fit($('slot'));setFold($('slot'),180)},2700),setTimeout(()=>{const h=$('hint');h.textContent='Tap the card, or drag it, to fold it shut and open again';h.style.opacity=1;showShare()},3700))}
+ timers.push(setTimeout(()=>env.classList.add('s1'),650),setTimeout(()=>{env.classList.add('s2');petals()},1500),setTimeout(()=>{fit($('slot'));setFold($('slot'),180)},2700),setTimeout(()=>{const h=$('hint');h.textContent='Tap the card, or drag it, to fold it shut and open again';h.style.opacity=1;showShare()},3700),setTimeout(()=>env.classList.add('done'),3800))}
 $('seal').addEventListener('click',openEnv);
 $('mx').addEventListener('click',closeModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
